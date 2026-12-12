@@ -105,19 +105,23 @@ on your FlareSolverr usage. Approx usage is between 10MB - 30MB per request, cle
 
 The included `fly.toml` deploys the Dockerfile on a Machine with one shared vCPU and 768 MB of RAM.
 Change `primary_region` in the file if you prefer a region other than `iad`. After installing
-[flyctl](https://fly.io/docs/flyctl/install/) and signing in, run the following from the repository root,
-replacing `YOUR_APP_NAME` with a unique application name:
+[flyctl](https://fly.io/docs/flyctl/install/) and signing in, run this from the repository root:
 
 ```bash
-fly apps create YOUR_APP_NAME
-fly deploy --app YOUR_APP_NAME
+fly launch --flycast --no-deploy
+fly ips list
+fly deploy
 ```
 
-The configuration intentionally exposes no public service: FlareSolverr has no built-in authentication.
-Other applications on the same Fly.io private network can reach it at `http://YOUR_APP_NAME.internal:8191`.
-To access it locally, run `fly proxy 8191:8191 --app YOUR_APP_NAME` and connect to
-`http://127.0.0.1:8191`. See the [Fly.io private networking documentation](https://fly.io/docs/networking/private-networking/)
-for other access options.
+The `--flycast` option allocates a private IP instead of public IPs. Before deploying, verify that
+`fly ips list` shows no public IP addresses: services are public if the app has public IPs, and
+FlareSolverr has no built-in authentication. For an existing app, remove any public IPs with
+`fly ips release IP_ADDRESS --app YOUR_APP_NAME` and allocate a private IP with
+`fly ips allocate-v6 --private --app YOUR_APP_NAME` if necessary.
+
+Other applications on the same Fly.io private network can reach the app at `http://YOUR_APP_NAME.flycast`.
+To access it locally, run `fly proxy 8191:80 YOUR_APP_NAME.flycast --app YOUR_APP_NAME` and connect to
+`http://127.0.0.1:8191`. See the [Flycast documentation](https://fly.io/docs/networking/flycast/).
 
 The Machine remains running and incurs charges. Limit simultaneous requests and close unused sessions to
 avoid exhausting memory. Browser sessions are local to the Machine and are lost when it restarts or is redeployed.
