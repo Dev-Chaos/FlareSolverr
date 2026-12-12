@@ -1,20 +1,25 @@
-app = "flaresolverr-xhwqfq"
-primary_region = "iad"
-swap_size_mb = 1024
-[build]
+# fly.toml app configuration file generated for flaresolverr-6cttrq on 2026-12-12T15:30:41Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
+app = 'flaresolverr-6cttrq'
+primary_region = 'iad'
+swap_size_mb = 1024
+
+[build]
 [env]
-  HOST = "0.0.0.0"
-  PORT = "8080"
+  HOST = '0.0.0.0'
+  PORT = '8080'
 
 [[mounts]]
-  source = "config"
-  destination = "/config"
+  source = 'config'
+  destination = '/config'
 
 [http_service]
   internal_port = 8080
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "768mb"
+  size = 'shared-cpu-1x'
+  memory = '768mb'
