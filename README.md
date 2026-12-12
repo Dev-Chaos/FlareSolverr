@@ -101,6 +101,27 @@ If you are using Docker CLI (Docker run) pass `--tmpfs /tmp:size=256M,mode=1777`
 **Note on sizing:** size=256M setting acts as a maximum RAM allocation ceiling. Feel free to increase/decrease depending 
 on your FlareSolverr usage. Approx usage is between 10MB - 30MB per request, cleared once the request finishes.
 
+### Fly.io
+
+The included `fly.toml` deploys the Dockerfile on a Machine with one shared vCPU and 768 MB of RAM.
+Change `primary_region` in the file if you prefer a region other than `iad`. After installing
+[flyctl](https://fly.io/docs/flyctl/install/) and signing in, run the following from the repository root,
+replacing `YOUR_APP_NAME` with a unique application name:
+
+```bash
+fly apps create YOUR_APP_NAME
+fly deploy --app YOUR_APP_NAME
+```
+
+The configuration intentionally exposes no public service: FlareSolverr has no built-in authentication.
+Other applications on the same Fly.io private network can reach it at `http://YOUR_APP_NAME.internal:8191`.
+To access it locally, run `fly proxy 8191:8191 --app YOUR_APP_NAME` and connect to
+`http://127.0.0.1:8191`. See the [Fly.io private networking documentation](https://fly.io/docs/networking/private-networking/)
+for other access options.
+
+The Machine remains running and incurs charges. Limit simultaneous requests and close unused sessions to
+avoid exhausting memory. Browser sessions are local to the Machine and are lost when it restarts or is redeployed.
+
 ### Precompiled binaries
 
 > **Warning**

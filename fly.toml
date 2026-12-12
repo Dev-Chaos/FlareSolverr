@@ -1,0 +1,9 @@
+primary_region = "iad"
+
+[env]
+  HOST = "fly-local-6pn"
+  PORT = "8191"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "768mb"
