@@ -104,20 +104,18 @@ on your FlareSolverr usage. Approx usage is between 10MB - 30MB per request, cle
 ### Fly.io
 
 The included `fly.toml` deploys the Dockerfile on a Machine with one shared vCPU and 768 MB of RAM.
-Change `primary_region` in the file if you prefer a region other than `iad`. After installing
-[flyctl](https://fly.io/docs/flyctl/install/) and signing in, run this from the repository root:
+It targets the existing `flaresolverr-xhwqfq` app in `iad` and mounts its `config` volume at `/config`.
+After installing [flyctl](https://fly.io/docs/flyctl/install/) and signing in, verify the app's IP addresses:
 
 ```bash
-fly launch --flycast --no-deploy
-fly ips list
-fly deploy
+fly ips list --app flaresolverr-xhwqfq
 ```
 
-The `--flycast` option allocates a private IP instead of public IPs. Before deploying, verify that
-`fly ips list` shows no public IP addresses: services are public if the app has public IPs, and
-FlareSolverr has no built-in authentication. For an existing app, remove any public IPs with
-`fly ips release IP_ADDRESS --app YOUR_APP_NAME` and allocate a private IP with
-`fly ips allocate-v6 --private --app YOUR_APP_NAME` if necessary.
+Before deploying, remove any public IPs with `fly ips release IP_ADDRESS --app flaresolverr-xhwqfq`
+and allocate a private IP with `fly ips allocate-v6 --private --app flaresolverr-xhwqfq` if necessary.
+Services are public if the app has public IPs, and FlareSolverr has no built-in authentication.
+Verify that the `config` volume exists in `iad` with `fly volumes list --app flaresolverr-xhwqfq`,
+then deploy with `fly deploy --app flaresolverr-xhwqfq`.
 
 Other applications on the same Fly.io private network can reach the app at `http://YOUR_APP_NAME.flycast`.
 To access it locally, run `fly proxy 8191:80 YOUR_APP_NAME.flycast --app YOUR_APP_NAME` and connect to

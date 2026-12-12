@@ -1,8 +1,15 @@
+app = "flaresolverr-xhwqfq"
 primary_region = "iad"
+
+[build]
 
 [env]
   HOST = "0.0.0.0"
   PORT = "8080"
+
+[[mounts]]
+  source = "config"
+  destination = "/config"
 
 [http_service]
   internal_port = 8080
