@@ -101,6 +101,29 @@ If you are using Docker CLI (Docker run) pass `--tmpfs /tmp:size=256M,mode=1777`
 **Note on sizing:** size=256M setting acts as a maximum RAM allocation ceiling. Feel free to increase/decrease depending 
 on your FlareSolverr usage. Approx usage is between 10MB - 30MB per request, cleared once the request finishes.
 
+### Fly.io
+
+The included `fly.toml` deploys the Dockerfile on a Machine with one shared vCPU and 768 MB of RAM.
+It targets the existing `flaresolverr-xhwqfq` app in `iad` and mounts its `config` volume at `/config`.
+After installing [flyctl](https://fly.io/docs/flyctl/install/) and signing in, verify the app's IP addresses:
+
+```bash
+fly ips list --app flaresolverr-xhwqfq
+```
+
+Before deploying, remove any public IPs with `fly ips release IP_ADDRESS --app flaresolverr-xhwqfq`
+and allocate a private IP with `fly ips allocate-v6 --private --app flaresolverr-xhwqfq` if necessary.
+Services are public if the app has public IPs, and FlareSolverr has no built-in authentication.
+Verify that the `config` volume exists in `iad` with `fly volumes list --app flaresolverr-xhwqfq`,
+then deploy with `fly deploy --app flaresolverr-xhwqfq`.
+
+Other applications on the same Fly.io private network can reach the app at `http://YOUR_APP_NAME.flycast`.
+To access it locally, run `fly proxy 8191:80 YOUR_APP_NAME.flycast --app YOUR_APP_NAME` and connect to
+`http://127.0.0.1:8191`. See the [Flycast documentation](https://fly.io/docs/networking/flycast/).
+
+The Machine remains running and incurs charges. Limit simultaneous requests and close unused sessions to
+avoid exhausting memory. Browser sessions are local to the Machine and are lost when it restarts or is redeployed.
+
 ### Precompiled binaries
 
 > **Warning**
